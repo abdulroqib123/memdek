@@ -1,0 +1,45 @@
+#dashboardTop {
+      width: 100%;
+      max-width: 100%;
+      border-radius: var(--radius-lg);
+      background: var(--surface-primary);
+
+}
+
+#searchMember {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+      background: var(--input-bg);
+      border: 1px solid var(--border-primary);
+      color: var(--text-primary);
+}
+
+#member {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      background: var(--card-bg);
+}
+
+table {
+      width: 100%;
+      background: var(--surface-primary);
+      border: 1px solid var(--border-primary);
+      border-radius: var(--radius-sm);
+}
+
+th {
+      text-wrap: nowrap;
+      padding: var(--space-xs) var(--space-sm);
+      text-align: left;
+      border: 2px solid var(--border-secondary);
+}
+
+td {
+      padding: var(--space-xs) var(--space-sm);
+      border: none;
+      border-bottom: 1px solid var(--border-primary);
+}
