@@ -1,4 +1,4 @@
-import { membersTable } from "./components/membersTable.js";
+import { handleMemberActions, membersTable } from "./components/membersTable.js";
 
 const members = [
       {
@@ -20,9 +20,10 @@ async function loadMembers() {
       throw new Error("Failed to load members");
      }
 
-     //const members = await res.json();
+     const members = await res.json();
 
       membersTable(members)
+      handleMemberActions();
 }
 
 await loadMembers()

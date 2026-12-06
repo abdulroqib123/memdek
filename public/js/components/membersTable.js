@@ -15,13 +15,12 @@ if(members.length === 0) {
     membersTable.append(row);
   });
 
-  handleMemberActions();
 }
 
 function createMemberRow(member) {
   const row = document.createElement("tr");
   row.dataset.id = member.id;
-
+  
   const nameSlot = document.createElement("td");
   nameSlot.textContent = member.name;
 
@@ -79,10 +78,10 @@ function createMemberRow(member) {
   return row;
 }
 
-function handleMemberActions() {
+export function handleMemberActions() {
     const membersTable = document.getElementById("memberTable");
 
-    membersTable.addEventListener("click", (e) => {
+    membersTable.addEventListener("click", async (e) => {
       const button = e.target.closest("button");
 
       if (!button) return;
@@ -91,7 +90,23 @@ function handleMemberActions() {
       const id = row.dataset.id;
 
       if (button.classList.contains("deleteMember")) {
+        if(!confirm("Delete this member?")) return;
+
         console.log("delete")
+
+        try {
+          const res = await fetch(`/api/members/${id}`, { method: "DELETE" });
+
+        if (!res.ok) {
+          throw new Error("Failed to delete member");
+        }
+
+          console.log("Member deleted")
+          row.remove();
+        
+        } catch (error) {
+          console.error(error)
+        }
       }
 
       if (button.classList.contains("editMember")) {
