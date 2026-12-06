@@ -1,3 +1,17 @@
+import { membersTable } from "./components/membersTable.js";
+
+const members = [
+      {
+            name: "Ada",
+            email: "ada@gmial.com",
+            phone: "2345678"
+      },
+      {
+            name: "Ada",
+            email: "ada@gmial.com",
+            phone: "2345678"
+      }
+]
 
 async function loadMembers() {
       const res = await fetch("/api/members")
@@ -6,7 +20,9 @@ async function loadMembers() {
       throw new Error("Failed to load members");
      }
 
-     const members = await res.json();
-      console.log(members)
+     //const members = await res.json();
+
+      membersTable(members)
 }
+
 await loadMembers()
