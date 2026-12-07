@@ -1,3 +1,5 @@
+import {loadMembers} from "../members.js"
+
 export function membersTable(members) {
   const membersTable = document.getElementById("memberTable");
 membersTable.innerHTML = "";
@@ -97,14 +99,18 @@ export function handleMemberActions() {
         try {
           const res = await fetch(`/api/members/${id}`, { method: "DELETE" });
 
+          if (res.status === 404) {
+            throw new Error("Member not found.");
+          }
+
         if (!res.ok) {
           throw new Error("Failed to delete member");
         }
-
-          console.log("Member deleted")
-          row.remove();
         
-        } catch (error) {
+        console.log("Member deleted")
+        await loadMembers();
+        
+      } catch (error) {
           console.error(error)
         }
       }

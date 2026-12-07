@@ -1,4 +1,5 @@
-import { handleMemberActions, membersTable } from "./components/membersTable.js";
+import { handleMemberActions } from "./components/membersTable.js";
+import { loadMembers } from "./members.js";
 
 const members = [
       {
@@ -13,17 +14,5 @@ const members = [
       }
 ]
 
-async function loadMembers() {
-      const res = await fetch("/api/members")
-
-     if(res.ok === false) {
-      throw new Error("Failed to load members");
-     }
-
-     const members = await res.json();
-
-      membersTable(members)
-      handleMemberActions();
-}
-
 await loadMembers()
+handleMemberActions();
