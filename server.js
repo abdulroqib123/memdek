@@ -27,6 +27,17 @@ app.post("/api/members", async (req, res) => {
 
       try {
             const connection = await db;
+
+            
+            const [rowSelected] = await connection.query(
+        "SELECT id FROM members WHERE email = ?", [email]
+      );
+
+      if (rowSelected.length >= 0) {
+        res.status(400).send("Member already exists");
+        return;
+      }
+
       const [row] = await connection.execute(
         "INSERT into members (NAME, email, phone) VALUES (?, ?, ?)",
         [name, email, phone],
@@ -96,7 +107,7 @@ app.delete("/api/members/:id", async (req, res) => {
             const connection = await db;
             const id = req.params.id;
 
-          const [row] = await connection.execute("UPDATE FROM members WHERE id = ?", [id]);
+          const [row] = await connection.execute("DELETE FROM members WHERE id = ?", [id]);
 
           if (row.affectedRows === 0) {
             res.status(404).send("Member not found");

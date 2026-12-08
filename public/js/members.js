@@ -11,5 +11,8 @@ export async function loadMembers() {
 
   const members = await res.json();
 
-  membersTable(members);
+  const memberCount = document.getElementById("memberCount");
+  if (memberCount) memberCount.textContent = members.length;
+  
+     membersTable(members);
 }

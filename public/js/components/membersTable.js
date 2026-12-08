@@ -97,7 +97,7 @@ export function handleMemberActions() {
         console.log("delete")
 
         try {
-          const res = await fetch(`/api/members/${id}`, { method: "DELETE" });
+          const res = await fetch(`/api/members/${id}`, { method: "delete" });
 
           if (res.status === 404) {
             throw new Error("Member not found.");
